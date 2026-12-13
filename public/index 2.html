@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Connect</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Secure Connect</h1>
+      <section id="auth">
+        <input id="username" placeholder="Username" />
+        <input id="email" type="email" placeholder="Email" />
+        <input id="password" type="password" placeholder="Password" />
+        <button id="signup">Sign up</button>
+        <button id="login">Login</button>
+      </section>
+
+      <section id="app" hidden>
+        <p id="profile"></p>
+        <div class="grid">
+          <div>
+            <h2>Notes</h2>
+            <input id="noteTitle" placeholder="Note title" />
+            <textarea id="noteContent" placeholder="Note content"></textarea>
+            <button id="createNote">Create note</button>
+            <ul id="notes"></ul>
+          </div>
+          <div>
+            <h2>Chat</h2>
+            <div id="messages"></div>
+            <input id="chatMessage" placeholder="Type a message" />
+            <button id="sendMessage">Send</button>
+          </div>
+        </div>
+      </section>
+      <pre id="output"></pre>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
