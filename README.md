@@ -6,13 +6,30 @@ Lab 4 implementation with Express, JWT, bcrypt, Socket.IO, Node.js EventEmitter,
 
 ```bash
 npm install
-cp .env.example .env
+npm run setup
 npm start
 ```
 
 Open `http://localhost:3000`.
 
-On a fresh install, select **Create account** to register. Account credentials and local user data are not included in this repository.
+These commands work in macOS Terminal, Windows PowerShell, and other Node.js environments. `npm run setup` creates a `.env` file with a random JWT secret; it preserves an existing valid `.env`.
+
+On a fresh install, select **Create account** to register. Accounts and data are saved locally in `data/database.json` on that computer; they are not shared across computers or included in this repository.
+
+### Start automatically on Windows
+
+After setup, run this from PowerShell in the project folder to start the server at sign-in and restart it after a failure:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-windows-startup.ps1
+```
+
+The task runs as your Windows user. To stop and remove it:
+
+```powershell
+Stop-ScheduledTask -TaskName SecureConnectServer
+Unregister-ScheduledTask -TaskName SecureConnectServer -Confirm:$false
+```
 
 ## API
 

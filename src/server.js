@@ -8,8 +8,8 @@ const { readDatabase, writeDatabase, id } = require("./store");
 const { signToken, authenticate, authorize } = require("./auth");
 const appEvents = require("./events");
 
-if (!process.env.JWT_SECRET) {
-  console.error("Missing JWT_SECRET. Copy .env.example to .env and set it.");
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET === "replace-this-with-a-long-random-secret") {
+  console.error("Missing or insecure JWT_SECRET. Run npm run setup to create a secure .env file.");
   process.exit(1);
 }
 
@@ -193,6 +193,6 @@ io.on("connection", (socket) => {
 
 app.use((req, res) => res.status(404).json({ message: "Route not found." }));
 
-server.listen(PORT, () => {
+server.listen(PORT, "127.0.0.1", () => {
   console.log(`Secure Connect server running on http://localhost:${PORT}`);
 });

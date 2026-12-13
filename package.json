@@ -4,6 +4,7 @@
   "description": "Lab 4 secure authentication, notes API, and real-time chat",
   "main": "src/server.js",
   "scripts": {
+    "setup": "node scripts/setup.js",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test"
